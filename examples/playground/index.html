@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZeroLeak Playground (localhost only)</title>
+    <style>
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        max-width: 720px;
+        margin: 40px auto;
+        padding: 0 16px;
+        color: #0f172a;
+      }
+      form,
+      .card {
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 14px;
+      }
+      input,
+      textarea {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 4px;
+        padding: 8px;
+        border: 1px solid #94a3b8;
+        border-radius: 6px;
+      }
+      button {
+        padding: 8px 14px;
+        border-radius: 6px;
+        border: none;
+        background: #0f172a;
+        color: #fff;
+        cursor: pointer;
+      }
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.5);
+        display: none;
+        align-items: center;
+        justify-content: center;
+      }
+      .backdrop.open {
+        display: flex;
+      }
+      .modal {
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        width: 360px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>ZeroLeak Playground</h1>
+    <p>Static localhost test page for verifying form discovery and highlighting.</p>
+
+    <form id="login-form" method="post" action="/api/login">
+      <h2>1. Login Form (POST)</h2>
+      <label>
+        Email
+        <input type="email" name="email" autocomplete="username" required />
+      </label>
+      <label>
+        Password
+        <input type="password" name="password" required />
+      </label>
+      <button type="submit">Sign in</button>
+    </form>
+
+    <form id="search-form" method="get" action="/search">
+      <h2>2. Search Form (GET)</h2>
+      <label>
+        Query
+        <input type="text" name="q" maxlength="100" />
+      </label>
+      <button type="submit">Search</button>
+    </form>
+
+    <form id="external-upload-form" method="post" action="https://external.example/upload">
+      <h2>3. External Action Upload Form</h2>
+      <label>
+        Attachment
+        <input type="file" name="file" />
+      </label>
+      <button type="submit">Upload</button>
+    </form>
+
+    <div class="card">
+      <h2>4. SPA Modal Form (No &lt;form&gt; tag)</h2>
+      <button type="button" id="open-modal-btn">Open Modal</button>
+    </div>
+
+    <div id="modal-backdrop" class="backdrop">
+      <div id="spa-modal-form" class="modal" role="dialog" aria-modal="true">
+        <h3>Create Item (Implicit SPA Form)</h3>
+        <label>
+          Title
+          <input type="text" id="task-title" placeholder="Task title" />
+        </label>
+        <label>
+          Notes
+          <textarea id="task-notes" placeholder="Optional notes"></textarea>
+        </label>
+        <div style="display: flex; gap: 8px; margin-top: 12px">
+          <button type="button" id="save-modal-btn">Save</button>
+          <button type="button" id="close-modal-btn" style="background: #64748b">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const backdrop = document.getElementById('modal-backdrop');
+      document.getElementById('open-modal-btn').addEventListener('click', () => {
+        backdrop.classList.add('open');
+      });
+      document.getElementById('close-modal-btn').addEventListener('click', () => {
+        backdrop.classList.remove('open');
+      });
+      document.getElementById('save-modal-btn').addEventListener('click', () => {
+        backdrop.classList.remove('open');
+      });
+    </script>
+  </body>
+</html>

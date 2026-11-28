@@ -1,0 +1,25 @@
+name: Bug Report
+description: Report a bug or false positive/negative in ZeroLeak
+labels: ['bug']
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Extension Version
+      placeholder: '0.1.0'
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue or unexpected detector result.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce (localhost HTML/form snippet)
+      description: Share minimal HTML/React form code on localhost (never real production secrets).
+    validations:
+      required: true

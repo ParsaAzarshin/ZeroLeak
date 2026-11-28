@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noImplicitAny": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "types": ["chrome"],
+    "paths": {
+      "@core/*": ["./src/core/*"],
+      "@detectors/*": ["./src/detectors/*"],
+      "@payloads/*": ["./src/payloads/*"],
+      "@ui/*": ["./src/ui/*"],
+      "@content/*": ["./src/content/*"],
+      "@background/*": ["./src/background/*"],
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["src", "tests", "aliases.ts", "vite.config.ts", "vitest.config.ts"]
+}

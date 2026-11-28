@@ -1,0 +1,18 @@
+name: Feature / Detector Request
+description: Propose a new passive/active detector or UX improvement
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What would you like to add?
+      description: Explain the security check, OWASP/CWE reference, or UX improvement.
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety & False-Positive Considerations
+      description: Explain how it stays strictly localhost-only and non-destructive.
+    validations:
+      required: true
